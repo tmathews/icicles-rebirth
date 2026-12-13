@@ -1,0 +1,21 @@
+04B_25 by Yuji Oshimoto, 1999-2003 (www.04.jp.org)
+
+The author's terms, as published on their site:
+
+■ ビットマップフォントはそれぞれの最小サイズで作成してありますので、字間、行間ともにかなりきつめになっています。用途に応じて各々調整してお使いください。
+■ 同様に最小サイズで作成してある為それぞれの推奨ポイントサイズが違います（ややこしくてスイマセン）。推奨ポイントサイズの倍数でご使用ください。
+■ これらのフォントはフリーウェアです。
+■ 非営利目的での配付、譲渡、転載は自由ですが、作者の許可なく販売したり、営利目的の製品に添付する事は固く禁じさせて頂きます。
+■ なお、これらのフォントを使用してのいかなる損害についても作者は責任を負わないものとします。
+
+English translation (the Japanese above is the binding text):
+
+- The bitmap fonts are drawn at their smallest size, so letter and line
+  spacing are tight. Adjust them to suit.
+- For the same reason, each font has its own recommended point size. Use
+  multiples of it.
+- These fonts are freeware.
+- Distribution, transfer and reprinting for non-commercial purposes are free.
+  Selling them, or including them with a commercial product, without the
+  author's permission is strictly forbidden.
+- The author accepts no liability for any damage from using these fonts.

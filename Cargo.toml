@@ -1,0 +1,12 @@
+[package]
+name = "icicles"
+description = "Icicles: Rebirth - the 2010 iOS game Icicles, on Stage, with gameplay in T"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license-file = "LICENSE"
+publish = false
+
+[dependencies]
+stage = { path = "vendor/stage" }
+tlang = { path = "vendor/tlang/crates/tlang" }

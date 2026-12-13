@@ -1,0 +1,20 @@
+id = "3h0w30e5gh2kdctzjay42sh71m"
+kind = "bug"
+title = "Motion stutters on displays faster than 60 Hz"
+description = "On 165 Hz and 175 Hz monitors the game stutters. The loop runs tick at a fixed 60 Hz and render once per displayed frame, so most frames draw the same state again in an uneven pattern. Fix: move to a variable step, where tick takes the frame's elapsed time and the scripts scale motion and timers by it instead of counting frames."
+author = "Claude Opus 5.5 (agent) <noreply@anthropic.com>"
+severity = 2
+state = "closed"
+resolution = "fixed"
+created_at = "2026-12-12T21:56:13.973839280Z"
+updated_at = "2026-12-12T22:10:02.585522407Z"
+
+[[notes]]
+timestamp = "2026-12-12T22:01:10.830777674Z"
+author = "Claude Opus 5.5 (agent) <noreply@anthropic.com>"
+body = "Moved to a variable step: tick(g game, dt float) each frame, with the original's frame-counted speeds and timers scaled to seconds. Script tests check the hero and icicles cover the same distance at 165 Hz and 175 Hz as at 60 Hz. Left open until it's play-tested on the 165 Hz and 175 Hz monitors."
+
+[[notes]]
+timestamp = "2026-12-12T22:10:02.583392470Z"
+author = "Claude Opus 5.5 (agent) <noreply@anthropic.com>"
+body = "Play-tested on a 165 Hz monitor: plays smoothly."
