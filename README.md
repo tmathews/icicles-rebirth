@@ -32,5 +32,5 @@ cargo run --release
 | C | Credits |
 
 The mouse works like the original's touches: holding it walks toward that
-side of the screen, and a click presses buttons. Set `ICICLES_MUTE` to
-play without sound.
+side of the screen, and a click presses buttons. Pass `--mute` to play
+without sound.

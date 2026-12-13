@@ -10,7 +10,7 @@ mod scripts;
 use std::path::Path;
 use std::process::ExitCode;
 
-use stage::{Clock, Stage, Window};
+use stage::{Clock, Stage, Vfs, Window};
 
 use crate::host::CONFIG;
 use crate::scripts::Scripts;
@@ -19,8 +19,14 @@ fn main() -> ExitCode {
     stage::log::init();
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let assets = root.join("assets");
-    let mute = std::env::var_os(CONFIG.mute_env).is_some();
-    let mut stage = Stage::new(&CONFIG, &assets, !mute);
+    let opts = match stage::args::Options::parse() {
+        Ok(opts) => opts,
+        Err(e) => {
+            eprintln!("{e}\n\n{}", stage::args::USAGE);
+            return ExitCode::from(2);
+        }
+    };
+    let mut stage = Stage::new(&CONFIG, Vfs::dir(&assets), !opts.mute);
     let mut scripts = match Scripts::start(root.join("scripts"), host::api::natives, &mut stage) {
         Ok(scripts) => scripts,
         Err(err) => {
@@ -28,7 +34,7 @@ fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
-    let mut window = match Window::open(&CONFIG, &assets) {
+    let mut window = match Window::with_options(&CONFIG, &stage, &opts) {
         Ok(window) => window,
         Err(e) => {
             eprintln!("{e}");

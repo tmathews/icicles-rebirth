@@ -44,14 +44,14 @@ fn reload_keeps_the_round_going() {
     let (mut runtime, mut host) = start(&dir);
     let game = call(&mut runtime, &mut host, "init", Vec::new());
     // Start a round, then hold right for a while so the hero has moved.
-    host.keys.key_down(Key::Confirm);
+    testing::key(&mut host, Key::Confirm, true);
     tick(&mut runtime, &mut host, &game);
-    host.keys.key_up(Key::Confirm);
-    host.keys.key_down(Key::Right);
+    testing::key(&mut host, Key::Confirm, false);
+    testing::key(&mut host, Key::Right, true);
     for _ in 0..90 {
         tick(&mut runtime, &mut host, &game);
     }
-    host.keys.key_up(Key::Right);
+    testing::key(&mut host, Key::Right, false);
     for _ in 0..510 {
         tick(&mut runtime, &mut host, &game);
     }
@@ -120,26 +120,26 @@ fn plays_without_runtime_errors() {
     for t in 0..60 * 600 {
         // Every so often press something; mostly steer.
         match t % 400 {
-            0 => host.keys.key_down(Key::Confirm),
-            1 => host.keys.key_up(Key::Confirm),
-            100 => host.keys.key_down(Key::Left),
-            180 => host.keys.key_up(Key::Left),
-            200 => host.keys.key_down(Key::Right),
-            290 => host.keys.key_up(Key::Right),
-            350 if t % 1600 == 350 => host.keys.key_down(Key::Pause),
-            351 => host.keys.key_up(Key::Pause),
-            360 if t % 1600 == 360 => host.keys.key_down(Key::Pause),
-            361 => host.keys.key_up(Key::Pause),
+            0 => testing::key(&mut host, Key::Confirm, true),
+            1 => testing::key(&mut host, Key::Confirm, false),
+            100 => testing::key(&mut host, Key::Left, true),
+            180 => testing::key(&mut host, Key::Left, false),
+            200 => testing::key(&mut host, Key::Right, true),
+            290 => testing::key(&mut host, Key::Right, false),
+            350 if t % 1600 == 350 => testing::key(&mut host, Key::Pause, true),
+            351 => testing::key(&mut host, Key::Pause, false),
+            360 if t % 1600 == 360 => testing::key(&mut host, Key::Pause, true),
+            361 => testing::key(&mut host, Key::Pause, false),
             _ => {}
         }
         if t % 400 == 0 {
             rounds += 1;
         }
         if t == 60 * 300 {
-            host.keys.key_down(Key::Back);
+            testing::key(&mut host, Key::Back, true);
         }
         if t == 60 * 300 + 1 {
-            host.keys.key_up(Key::Back);
+            testing::key(&mut host, Key::Back, false);
         }
         tick(&mut runtime, &mut host, &game);
         let over = field(&runtime, &game, "play.over").as_bool();

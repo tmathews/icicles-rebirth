@@ -1,13 +1,14 @@
 //! What the scripts can reach: the natives in [`api`], which also generate
 //! `scripts/prelude.tl`.
 
-use stage::{Config, Filter, keysyms as ks};
+use stage::input::{InputMap, Key as K};
+use stage::{Config, Filter};
 
 /// An image loaded from the game's images directory.
 #[derive(Clone, Copy, tlang::Opaque)]
 pub struct Image(pub stage::Image);
 
-/// Keys the game reads, mapped from the keyboard by `key_for`.
+/// What the game's keys mean, bound to the keyboard by `bindings`.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, tlang::Enum)]
 pub enum Key {
     Left,
@@ -19,17 +20,21 @@ pub enum Key {
     Credits,
 }
 
-fn key_for(keysym: u32) -> Option<Key> {
-    Some(match keysym {
-        ks::KEY_Left | ks::KEY_a | ks::KEY_A => Key::Left,
-        ks::KEY_Right | ks::KEY_d | ks::KEY_D => Key::Right,
-        ks::KEY_Return | ks::KEY_KP_Enter | ks::KEY_space => Key::Confirm,
-        ks::KEY_p | ks::KEY_P => Key::Pause,
-        ks::KEY_Escape | ks::KEY_BackSpace => Key::Back,
-        ks::KEY_m | ks::KEY_M => Key::Music,
-        ks::KEY_c | ks::KEY_C => Key::Credits,
-        _ => return None,
-    })
+fn bindings(map: &mut InputMap<Key>) {
+    let keys = [
+        (Key::Left, &[K::Left, K::A][..]),
+        (Key::Right, &[K::Right, K::D]),
+        (Key::Confirm, &[K::Enter, K::PadEnter, K::Space]),
+        (Key::Pause, &[K::P]),
+        (Key::Back, &[K::Escape, K::Backspace]),
+        (Key::Music, &[K::M]),
+        (Key::Credits, &[K::C]),
+    ];
+    for (action, ks) in keys {
+        for &k in ks {
+            map.bind_key(action, k);
+        }
+    }
 }
 
 /// A point in game coordinates.
@@ -65,8 +70,8 @@ pub const CONFIG: Config<Key> = Config {
     audio: "audio",
     font: Some("fonts/04B_25.ttf"),
     volume: 1.0,
-    mute_env: "ICICLES_MUTE",
-    key_for,
+    fallback_fonts: &[],
+    bindings,
     quit: &[],
 };
 
@@ -91,16 +96,16 @@ pub mod api {
     }
 
     pub fn image_width(host: &mut Host, img: Image) -> i64 {
-        host.image_size(img.0).0 as i64
+        host.image_size(img.0).map_or(0, |s| s.0 as i64)
     }
 
     pub fn image_height(host: &mut Host, img: Image) -> i64 {
-        host.image_size(img.0).1 as i64
+        host.image_size(img.0).map_or(0, |s| s.1 as i64)
     }
 
     /// Draw a whole image centred on (x, y).
     pub fn draw(host: &mut Host, img: Image, x: f32, y: f32) {
-        let (w, h) = host.image_size(img.0);
+        let (w, h) = host.image_size(img.0).unwrap_or((0, 0));
         let (w, h) = (w as f32, h as f32);
         host.draw(Draw::Image {
             image: img.0,
@@ -150,12 +155,12 @@ pub mod api {
 
     /// Whether a key is held.
     pub fn key_down(host: &mut Host, k: Key) -> bool {
-        host.key_down(k)
+        host.down(k)
     }
 
     /// Whether a key went down since the previous tick.
     pub fn key_pressed(host: &mut Host, k: Key) -> bool {
-        host.key_pressed(k)
+        host.pressed(k)
     }
 
     /// The mouse: where it is, and whether its button is held or was just
@@ -179,11 +184,11 @@ pub mod api {
 
     /// Loop music from the assets' audio directory, replacing what's playing.
     pub fn play_music(host: &mut Host, path: &str) -> Result<(), String> {
-        host.music(path)
+        host.music(path, 0.0)
     }
 
     pub fn stop_music(host: &mut Host) {
-        host.stop_music();
+        host.stop_music(0.0);
     }
 
     /// A random int with min <= n < max, like the original's RandomHelper.

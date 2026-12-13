@@ -5,7 +5,7 @@
 use std::hash::Hash;
 use std::path::PathBuf;
 
-use stage::{Engine, Stage, Status, keysyms as ks};
+use stage::{Engine, Stage, Status};
 use tlang::{Call, Natives, Runtime, Value};
 
 /// The scripts' entry points: `tick` takes the seconds since the last frame.
@@ -134,7 +134,7 @@ impl<K: Copy + Eq + Hash> Scripts<K> {
     /// Once per frame, before the step: F5 restarts the game, and edited
     /// scripts reload.
     pub fn frame(&mut self, stage: &mut Stage<K>) {
-        if stage.presses().contains(&ks::KEY_F5) {
+        if stage.presses().contains(&stage::Key::F5) {
             self.restart(stage);
         }
         if self.watcher.as_mut().is_some_and(|w| w.changed()) {

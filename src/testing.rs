@@ -3,7 +3,8 @@
 use std::hash::Hash;
 use std::path::Path;
 
-use stage::{Config, Stage};
+use stage::input::{InputEvent, Source};
+use stage::{Config, Stage, Vfs};
 use tlang::{Natives, Runtime, Value};
 
 /// `scripts/prelude.tl` is what the natives generate. `BLESS=1` rewrites it.
@@ -57,10 +58,23 @@ pub fn start<K: Copy + Eq + Hash>(
     let runtime = script
         .start(natives)
         .unwrap_or_else(|e| panic!("\n{}", e.render()));
-    let mut stage = Stage::new(config, &root.join("assets"), false);
+    let mut stage = Stage::new(config, Vfs::dir(root.join("assets")), false);
     // The same game every run, so a play test passes or fails for good.
     stage.seed(0x1C1C_1E55);
     (runtime, stage)
+}
+
+/// Press or let go of the first key bound to an action, as a player would.
+pub fn key<K: Copy + Eq + Hash>(stage: &mut Stage<K>, action: K, down: bool) {
+    let key = stage
+        .input
+        .sources(action)
+        .find_map(|s| match s {
+            Source::Key(k) => Some(k),
+            _ => None,
+        })
+        .expect("the action has a key");
+    stage.devices.apply(&InputEvent::Key { key, down });
 }
 
 /// Call a script function; a runtime error fails the test, rendered.
