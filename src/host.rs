@@ -2,7 +2,7 @@
 //! `scripts/prelude.tl`.
 
 use stage::input::{InputMap, Key as K};
-use stage::{Config, Filter};
+use stage::{Config, Filter, Fit};
 
 /// An image loaded from the game's images directory.
 #[derive(Clone, Copy, tlang::Opaque)]
@@ -63,6 +63,8 @@ pub const CONFIG: Config<Key> = Config {
     title: "Icicles",
     app_id: "icicles",
     window: (960, 640),
+    // One 480x320 layout on every screen, as on the phone.
+    fit: Fit::Letterbox,
     width: 480.0,
     height: HEIGHT,
     clear: [0.0, 0.0, 0.0, 1.0],
