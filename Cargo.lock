@@ -1179,6 +1179,7 @@ dependencies = [
  "wayland-cursor",
  "wayland-protocols",
  "wayland-scanner",
+ "windows-sys 0.61.2",
  "xkbcommon",
 ]
 
@@ -1429,6 +1430,7 @@ dependencies = [
  "tlang-macros",
  "tlang-syntax",
  "tlang-vm",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

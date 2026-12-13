@@ -12,7 +12,8 @@ Programming Language](https://github.com/tmathews/tlang) and
 
 ## Playing
 
-It needs Rust, a Wayland compositor, a Vulkan 1.3 driver, and Git LFS. See
+It runs on Linux with a Wayland compositor, and on Windows 10 and 11. It
+needs Rust, a Vulkan 1.3 driver, and Git LFS. See
 [Developing Icicles](docs/development.md) for more.
 
 ```sh

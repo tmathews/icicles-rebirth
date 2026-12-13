@@ -1,7 +1,7 @@
 # Developing Icicles
 
-The game needs Rust 1.85 or newer, a Wayland compositor, a Vulkan 1.3 driver,
-and Git LFS for the assets. T and Stage are submodules in `vendor`, so clone
+The game needs Rust 1.85 or newer, a Vulkan 1.3 driver, and Git LFS for the
+assets. On Linux it needs a Wayland compositor; on Windows, nothing more. T and Stage are submodules in `vendor`, so clone
 with them:
 
 ```sh
