@@ -18,6 +18,7 @@ pub enum Key {
     Back,
     Music,
     Credits,
+    Fullscreen,
 }
 
 fn bindings(map: &mut InputMap<Key>) {
@@ -29,6 +30,7 @@ fn bindings(map: &mut InputMap<Key>) {
         (Key::Back, &[K::Escape, K::Backspace]),
         (Key::Music, &[K::M]),
         (Key::Credits, &[K::C]),
+        (Key::Fullscreen, &[K::F11, K::F]),
     ];
     for (action, ks) in keys {
         for &k in ks {
@@ -189,6 +191,18 @@ pub mod api {
 
     pub fn stop_music(host: &mut Host) {
         host.stop_music(0.0);
+    }
+
+    /// Hold the music where it is, or carry on from there. Sound effects
+    /// still play, so pausing can make a sound.
+    pub fn pause_music(host: &mut Host, paused: bool) {
+        host.pause_bus(stage::Bus::Music, paused);
+    }
+
+    /// Switch between a window and the whole screen.
+    pub fn toggle_fullscreen(host: &mut Host) {
+        let on = host.fullscreen();
+        host.set_fullscreen(!on);
     }
 
     /// A random int with min <= n < max, like the original's RandomHelper.

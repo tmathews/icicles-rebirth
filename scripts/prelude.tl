@@ -10,7 +10,7 @@
 opaque image
 
 // What the game's keys mean, bound to the keyboard by `bindings`.
-enum key { left, right, confirm, pause, back, music, credits }
+enum key { left, right, confirm, pause, back, music, credits, fullscreen }
 
 // A point in game coordinates.
 sig vec2 {
@@ -61,6 +61,13 @@ extern func play_sound(path str)
 extern func play_music(path str)
 
 extern func stop_music()
+
+// Hold the music where it is, or carry on from there. Sound effects
+// still play, so pausing can make a sound.
+extern func pause_music(paused bool)
+
+// Switch between a window and the whole screen.
+extern func toggle_fullscreen()
 
 // A random int with min <= n < max, like the original's RandomHelper.
 extern func rand_int(min int, max int) int

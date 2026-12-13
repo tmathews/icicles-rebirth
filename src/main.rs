@@ -10,7 +10,7 @@ mod scripts;
 use std::path::Path;
 use std::process::ExitCode;
 
-use stage::{Clock, Stage, Vfs, Window};
+use stage::{Clock, Engine, Stage, Vfs, Window};
 
 use crate::host::CONFIG;
 use crate::scripts::Scripts;
@@ -43,7 +43,9 @@ fn main() -> ExitCode {
     };
 
     let mut clock = Clock::new();
+    let mut cursor = Cursor::default();
     while window.poll(&mut stage) {
+        cursor.update(&mut stage);
         scripts.frame(&mut stage);
         scripts.tick(&mut stage, clock.dt());
         stage.end_tick();
@@ -58,6 +60,27 @@ fn main() -> ExitCode {
         }
     }
     ExitCode::SUCCESS
+}
+
+/// The mouse cursor hides once the keyboard is played with, and comes back
+/// when the mouse moves or clicks: the mouse also plays, as the original's
+/// touches.
+#[derive(Default)]
+struct Cursor {
+    last: (f32, f32),
+}
+
+impl Cursor {
+    fn update(&mut self, stage: &mut host::Host) {
+        let p = stage.pointer();
+        let moved = (p.x, p.y) != self.last;
+        self.last = (p.x, p.y);
+        if moved || p.down {
+            stage.show_cursor(true);
+        } else if !stage.presses().is_empty() {
+            stage.show_cursor(false);
+        }
+    }
 }
 
 #[cfg(test)]

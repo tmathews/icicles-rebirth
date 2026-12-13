@@ -61,6 +61,9 @@ func init() game {
 }
 
 func tick(g game, dt float) {
+	if key_pressed(key.fullscreen) {
+		toggle_fullscreen()
+	}
 	match g.screen {
 		screen.title   { tick_title(g, dt) }
 		screen.play    { tick_play(g, dt) }

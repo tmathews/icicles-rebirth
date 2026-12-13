@@ -29,8 +29,12 @@ cargo run --release
 | Escape / Backspace | Back |
 | M | Music on or off |
 | C | Credits |
+| F11 / F | Fullscreen on or off |
 
 Alternatively the mouse can be used to simulate the original's touch controls.
 Hold on a side of the screen walks that direction, and click to press buttons.
+
+The cursor hides while playing with the keyboard and returns when the mouse
+moves. Pausing holds the music where it is.
 
 Pass `--mute` to play without sound.

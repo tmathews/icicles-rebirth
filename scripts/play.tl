@@ -67,11 +67,13 @@ func tick_play(g game, dt float) {
 	} else if p.paused {
 		if key_pressed(key.pause) || key_pressed(key.confirm) || mouse().released {
 			p.paused = false
+			pause_music(false)
 			sound(g, "pause-out.wav")
 		}
 		return
 	} else if key_pressed(key.pause) || key_pressed(key.back) || clicked_in(rect(x: 0.0, y: 320.0, w: 60.0, h: 60.0)) {
 		p.paused = true
+		pause_music(true)
 		sound(g, "pause-in.wav")
 		return
 	}

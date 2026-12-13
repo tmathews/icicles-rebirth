@@ -81,6 +81,8 @@ impl<K: Copy + Eq + Hash> Scripts<K> {
             Ok(fresh) => {
                 self.game = fresh;
                 self.stopped = false;
+                // A round restarted while paused leaves no music held.
+                stage.pause_bus(stage::Bus::Music, false);
                 stage.status(Status::info("restarted"));
             }
             Err(err) => {
