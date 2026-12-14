@@ -1,6 +1,6 @@
 [submodule "vendor/tlang"]
 	path = vendor/tlang
-	url = https://github.com/tmathews/tlang.git
+	url = git@github.com:tmathews/tlang.git
 [submodule "vendor/stage"]
 	path = vendor/stage
-	url = https://github.com/tmathews/stage.git
+	url = git@github.com:tmathews/stage.git
