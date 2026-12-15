@@ -21,20 +21,22 @@ cd icicles-rebirth
 cargo run --release
 ```
 
-| Key | Action |
-| --- | --- |
-| Left / A, Right / D | Walk |
-| Enter / Space | Start, confirm |
-| P | Pause |
-| Escape / Backspace | Back |
-| M | Music on or off |
-| C | Credits |
-| F11 / F | Fullscreen on or off |
+| Key | Gamepad | Action |
+| --- | --- | --- |
+| Left / A, Right / D | D-pad, left stick | Walk |
+| Enter / Space | South (A on Xbox) | Start, confirm |
+| P | Start | Pause |
+| Escape / Backspace | East (B on Xbox) | Back |
+| M | Select | Music on or off |
+| C | North (Y on Xbox) | Credits |
+| F11 / F | | Fullscreen on or off |
+
+Face buttons go by position, so every brand of gamepad plays the same.
 
 Alternatively the mouse can be used to simulate the original's touch controls.
 Hold on a side of the screen walks that direction, and click to press buttons.
 
-The cursor hides while playing with the keyboard and returns when the mouse
-moves. Pausing holds the music where it is.
+The cursor hides while playing with the keyboard or a gamepad and returns
+when the mouse moves. Pausing holds the music where it is.
 
 Pass `--mute` to play without sound.

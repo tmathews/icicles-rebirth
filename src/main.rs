@@ -10,6 +10,7 @@ mod scripts;
 use std::path::Path;
 use std::process::ExitCode;
 
+use stage::input::Device;
 use stage::{Clock, Engine, MouseButton, Stage, Vfs, Window};
 
 use crate::host::CONFIG;
@@ -62,9 +63,9 @@ fn main() -> ExitCode {
     ExitCode::SUCCESS
 }
 
-/// The mouse cursor hides once the keyboard is played with, and comes back
-/// when the mouse moves or clicks: the mouse also plays, as the original's
-/// touches.
+/// The mouse cursor hides once the keyboard or a pad is played with, and
+/// comes back when the mouse moves or clicks: the mouse also plays, as the
+/// original's touches.
 #[derive(Default)]
 struct Cursor {
     last: (f32, f32),
@@ -77,7 +78,7 @@ impl Cursor {
         self.last = (p.x, p.y);
         if moved || p.down(MouseButton::Left) {
             stage.show_cursor(true);
-        } else if !stage.presses().is_empty() {
+        } else if !stage.presses().is_empty() || matches!(stage.devices.last, Device::Pad(_)) {
             stage.show_cursor(false);
         }
     }

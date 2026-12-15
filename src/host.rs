@@ -1,14 +1,14 @@
 //! What the scripts can reach: the natives in [`api`], which also generate
 //! `scripts/prelude.tl`.
 
-use stage::input::{InputMap, Key as K};
+use stage::input::{Axis, Button as B, InputMap, Key as K, Source as Src};
 use stage::{Config, Filter, Fit};
 
 /// An image loaded from the game's images directory.
 #[derive(Clone, Copy, tlang::Opaque)]
 pub struct Image(pub stage::Image);
 
-/// What the game's keys mean, bound to the keyboard by `bindings`.
+/// What the game's keys mean, bound to the keyboard and pads by `bindings`.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, tlang::Enum)]
 pub enum Key {
     Left,
@@ -35,6 +35,28 @@ fn bindings(map: &mut InputMap<Key>) {
     for (action, ks) in keys {
         for &k in ks {
             map.bind_key(action, k);
+        }
+    }
+    // Face buttons by position, so each family's pad plays the same.
+    // Fullscreen stays on the keyboard, beside the desktop it changes.
+    let pad = [
+        (
+            Key::Left,
+            &[Src::Button(B::DpadLeft), Src::AxisMinus(Axis::LeftX)][..],
+        ),
+        (
+            Key::Right,
+            &[Src::Button(B::DpadRight), Src::AxisPlus(Axis::LeftX)],
+        ),
+        (Key::Confirm, &[Src::Button(B::South)]),
+        (Key::Pause, &[Src::Button(B::Start)]),
+        (Key::Back, &[Src::Button(B::East)]),
+        (Key::Music, &[Src::Button(B::Back)]),
+        (Key::Credits, &[Src::Button(B::North)]),
+    ];
+    for (action, srcs) in pad {
+        for &src in srcs {
+            map.bind(action, src);
         }
     }
 }

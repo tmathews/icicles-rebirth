@@ -9,7 +9,7 @@
 // An image loaded from the game's images directory.
 opaque image
 
-// What the game's keys mean, bound to the keyboard by `bindings`.
+// What the game's keys mean, bound to the keyboard and pads by `bindings`.
 enum key { left, right, confirm, pause, back, music, credits, fullscreen }
 
 // A point in game coordinates.

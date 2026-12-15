@@ -1,6 +1,7 @@
 use std::path::Path;
 
 use crate::testing::{self, call, field, render, tick};
+use stage::input::{Axis, Button};
 use tlang::Runtime;
 
 use crate::host::{self, CONFIG, Host, Key};
@@ -104,6 +105,49 @@ fn reload_keeps_the_round_going() {
     }
     assert!(field(&runtime, &game, "play.time").as_float() > before_time);
     std::fs::remove_dir_all(&dir).ok();
+}
+
+/// A pad alone plays a round: start, walk both ways, pause and resume.
+#[test]
+fn plays_with_a_pad() {
+    let (mut runtime, mut host) = start(&root().join("scripts"));
+    let game = call(&mut runtime, &mut host, "init", Vec::new());
+    let press = |runtime: &mut Runtime<Host>, host: &mut Host, b: Button| {
+        testing::pad_button(host, b, true);
+        tick(runtime, host, &game);
+        testing::pad_button(host, b, false);
+        tick(runtime, host, &game);
+    };
+    let x = |runtime: &Runtime<Host>| field(runtime, &game, "play.hero.pos.x").as_float();
+    let paused = |runtime: &Runtime<Host>| field(runtime, &game, "play.paused").as_bool();
+
+    testing::pad_connect(&mut host);
+    // The title's confirm opens a round, and the next confirm starts it.
+    press(&mut runtime, &mut host, Button::South);
+    assert!(!field(&runtime, &game, "play.started").as_bool());
+    press(&mut runtime, &mut host, Button::South);
+    assert!(field(&runtime, &game, "play.started").as_bool());
+
+    let start_x = x(&runtime);
+    testing::pad_axis(&mut host, Axis::LeftX, 1.0);
+    for _ in 0..30 {
+        tick(&mut runtime, &mut host, &game);
+    }
+    testing::pad_axis(&mut host, Axis::LeftX, 0.0);
+    let right_x = x(&runtime);
+    assert!(right_x > start_x, "the stick walks right");
+
+    testing::pad_button(&mut host, Button::DpadLeft, true);
+    for _ in 0..30 {
+        tick(&mut runtime, &mut host, &game);
+    }
+    testing::pad_button(&mut host, Button::DpadLeft, false);
+    assert!(x(&runtime) < right_x, "the d-pad walks left");
+
+    press(&mut runtime, &mut host, Button::Start);
+    assert!(paused(&runtime), "start pauses");
+    press(&mut runtime, &mut host, Button::Start);
+    assert!(!paused(&runtime), "start resumes");
 }
 
 /// Plays ten minutes of Icicles headless through the real scripts and

@@ -3,7 +3,7 @@
 use std::hash::Hash;
 use std::path::Path;
 
-use stage::input::{InputEvent, Source};
+use stage::input::{Axis, Button, Family, InputEvent, PadEvent, Source};
 use stage::{Config, Stage, Vfs};
 use tlang::{Natives, Runtime, Value};
 
@@ -75,6 +75,34 @@ pub fn key<K: Copy + Eq + Hash>(stage: &mut Stage<K>, action: K, down: bool) {
         })
         .expect("the action has a key");
     stage.devices.apply(&InputEvent::Key { key, down });
+}
+
+/// Plug a pad into the first slot, as the desktop reports one arriving.
+pub fn pad_connect<K>(stage: &mut Stage<K>) {
+    stage.devices.apply(&InputEvent::Pad(PadEvent::Connected {
+        slot: 0,
+        name: "Test Pad".into(),
+        family: Family::Xbox,
+        motion: false,
+    }));
+}
+
+/// Press or let go of a button on the first pad.
+pub fn pad_button<K>(stage: &mut Stage<K>, button: Button, down: bool) {
+    stage.devices.apply(&InputEvent::Pad(PadEvent::Button {
+        slot: 0,
+        button,
+        down,
+    }));
+}
+
+/// Move an axis of the first pad, from -1 to 1.
+pub fn pad_axis<K>(stage: &mut Stage<K>, axis: Axis, value: f32) {
+    stage.devices.apply(&InputEvent::Pad(PadEvent::Axis {
+        slot: 0,
+        axis,
+        value,
+    }));
 }
 
 /// Call a script function; a runtime error fails the test, rendered.
