@@ -66,8 +66,8 @@ pub fn start<K: Copy + Eq + Hash>(
 
 /// Press or let go of the first key bound to an action, as a player would.
 pub fn key<K: Copy + Eq + Hash>(stage: &mut Stage<K>, action: K, down: bool) {
-    let key = stage
-        .input
+    let key = stage.players[0]
+        .bindings
         .sources(action)
         .find_map(|s| match s {
             Source::Key(k) => Some(k),

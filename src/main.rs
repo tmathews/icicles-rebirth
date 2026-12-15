@@ -10,7 +10,7 @@ mod scripts;
 use std::path::Path;
 use std::process::ExitCode;
 
-use stage::{Clock, Engine, Stage, Vfs, Window};
+use stage::{Clock, Engine, MouseButton, Stage, Vfs, Window};
 
 use crate::host::CONFIG;
 use crate::scripts::Scripts;
@@ -75,7 +75,7 @@ impl Cursor {
         let p = stage.pointer();
         let moved = (p.x, p.y) != self.last;
         self.last = (p.x, p.y);
-        if moved || p.down {
+        if moved || p.down(MouseButton::Left) {
             stage.show_cursor(true);
         } else if !stage.presses().is_empty() {
             stage.show_cursor(false);

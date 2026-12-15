@@ -91,7 +91,7 @@ pub type Host = stage::Stage<Key>;
 #[tlang::host_api(Host)]
 pub mod api {
     use super::{HEIGHT, Host, Image, Key, MouseState, Vec2};
-    use stage::{Draw, Engine};
+    use stage::{Draw, Engine, MouseButton};
 
     /// Load an image from the assets' graphics directory. Loading the same path
     /// twice returns the same image.
@@ -176,8 +176,8 @@ pub mod api {
                 x: p.x,
                 y: HEIGHT - p.y,
             },
-            down: p.down,
-            released: p.released,
+            down: p.down(MouseButton::Left),
+            released: p.released(MouseButton::Left),
         }
     }
 
